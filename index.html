@@ -4,26 +4,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Landing Page</title>
+    <title>SRMS | School Result Management System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div>
-        <h2>Authentication</h2>
-        <div id="auth-inputs">
-            <input type="text" id="input1" readonly>
-            <input type="text" id="input2" readonly>
-            <input type="text" id="input3" readonly>
-            <input type="text" id="input4" readonly>
-            <input type="text" id="input5" readonly>
-            <input type="text" id="input6" readonly>
-        </div>
+    <header class="site-header">
+        <nav class="navbar container">
+            <a href="#home" class="brand">SRMS</a>
+            <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                ☰
+            </button>
+            <ul id="nav-links" class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#stack">Tech Stack</a></li>
+                <li><a href="#security">Security</a></li>
+                <li><a href="#deployment">Deployment</a></li>
+            </ul>
+        </nav>
+    </header>
 
-        <h3>Enter Post Authentication Number:</h3>
-        <input type="text" id="post-input">
-        <button onclick="checkAuth()">Check Auth</button>
-    </div>
+    <main id="home">
+        <section class="hero">
+            <div class="container hero-content">
+                <p class="eyebrow">Full Stack Web Development Overview</p>
+                <h1>School Result Management System (SRMS)</h1>
+                <p class="lead">
+                    A web-based platform that helps schools manage student results, transcripts,
+                    grades, and performance reports for students, teachers, and administrators.
+                </p>
+                <div class="hero-actions">
+                    <a href="#features" class="btn btn-primary">Explore Features</a>
+                    <a href="#stack" class="btn btn-outline">View Architecture</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section container">
+            <h2>Core Features</h2>
+            <div class="grid cards-3">
+                <article class="card">
+                    <h3>User Roles & Authentication</h3>
+                    <p>Secure role-based login for students, teachers, and administrators with scoped access controls.</p>
+                </article>
+                <article class="card">
+                    <h3>Student Management</h3>
+                    <p>Register and update student records, assign classes/subjects, and maintain academic history over time.</p>
+                </article>
+                <article class="card">
+                    <h3>Result Management</h3>
+                    <p>Input and edit marks, calculate totals/averages automatically, and map scores to grading scales.</p>
+                </article>
+                <article class="card">
+                    <h3>Reports & Analytics</h3>
+                    <p>Generate transcripts, class performance summaries, and subject-wise insights with filters and search.</p>
+                </article>
+                <article class="card">
+                    <h3>Notifications</h3>
+                    <p>Send updates to students and parents when new results are published or important actions are required.</p>
+                </article>
+                <article class="card">
+                    <h3>Audit & Data Integrity</h3>
+                    <p>Track user actions with audit logs and support backup/restore workflows for resilience.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="stack" class="section section-alt">
+            <div class="container">
+                <h2>Technology Stack</h2>
+                <div class="grid cards-3">
+                    <article class="card">
+                        <h3>Frontend</h3>
+                        <ul>
+                            <li>HTML5, CSS3, JavaScript</li>
+                            <li>React.js or Vue.js (SPA)</li>
+                            <li>Bootstrap 5 or Tailwind CSS</li>
+                            <li>Chart.js for data visualization</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Backend</h3>
+                        <ul>
+                            <li>Node.js + Express.js API</li>
+                            <li>RESTful endpoints</li>
+                            <li>JWT-based session handling</li>
+                            <li>Business logic for grading/reporting</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Database</h3>
+                        <ul>
+                            <li>MongoDB for flexible document models</li>
+                            <li>MySQL for relational workflows</li>
+                            <li>Entities: Students, Subjects, Grades</li>
+                            <li>Term- and year-based result records</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="schema card">
+                    <h3>Example Data Schema</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Collection/Table</th>
+                                    <th>Key Fields</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Students</td>
+                                    <td>student_id, first_name, last_name, dob, email, class_id</td>
+                                </tr>
+                                <tr>
+                                    <td>Subjects</td>
+                                    <td>subject_id, subject_name, teacher_id</td>
+                                </tr>
+                                <tr>
+                                    <td>Grades</td>
+                                    <td>grade_id, student_id, subject_id, marks, grade, term, academic_year</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="security" class="section container">
+            <h2>Security & Governance</h2>
+            <div class="grid cards-2">
+                <article class="card">
+                    <h3>Authentication & Access</h3>
+                    <p>Passwords are hashed with bcrypt, and role-based access control protects sensitive result data.</p>
+                </article>
+                <article class="card">
+                    <h3>Secure Delivery</h3>
+                    <p>Deploy over HTTPS with SSL/TLS to protect all client-server communication in transit.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="deployment" class="section section-alt">
+            <div class="container">
+                <h2>Deployment Options</h2>
+                <div class="grid cards-3">
+                    <article class="card">
+                        <h3>Frontend Hosting</h3>
+                        <p>Netlify, Vercel, or GitHub Pages for responsive SPA delivery.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Backend Hosting</h3>
+                        <p>Heroku, AWS, DigitalOcean, or Linode for REST API services.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Database Hosting</h3>
+                        <p>MongoDB Atlas or AWS RDS depending on NoSQL vs SQL requirements.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>SRMS concept overview for full stack implementation planning.</p>
+            <p>© <span id="current-year"></span> SRMS</p>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>
